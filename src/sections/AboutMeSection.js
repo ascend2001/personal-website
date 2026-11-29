@@ -46,17 +46,17 @@ function AboutMeSection() {
               &gt; cat ~/about_me.txt
             </h3>
             <p className="text-text-muted text-lg mb-6 leading-relaxed">
-              I am currently working as a software engineer at Oracle, building B2B software
-              for utility companies to help end users track and optimize their energy savings
-              for a greener tomorrow!
+              I am currently working as a founding engineer at EzEv, bringing EV
+              ridesharing to India and making affordable transportation accessible to all!
             </p>
             <p className="text-text-muted text-lg leading-relaxed">
               I like problem solving by building products to improve
-              the world around us, particularly building tech for social good. I specialize in
-              end to end full-stack development and large-scale microservices architecture. I am
-              currently learning about ethical AI practices and how to incorporate RAG pipelines
-              and AI-based features into the stack. If you ever want to connect or just have a chat,
-              please drop by and say hi!
+              the world around us, advocating for tech for social good,
+              and exploring the intersection of tech and humanity, particularly in the development
+              of human-centered software. I specialize in end to end full-stack development and
+              large-scale microservices architecture. I am currently learning about ethical AI
+              and how to incorporate RAG pipelines and AI-based features into the stack.
+              If you ever want to connect or just have a chat, please drop by and say hi!
             </p>
             <ContactBar />
           </Card>
