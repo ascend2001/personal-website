@@ -72,13 +72,13 @@ function ProjectsSection() {
                     </h3>
                     <div className="flex space-x-2">
                       <a
-                        href={project.link}
+                        href={project.links[0].link}
                         className="text-text-muted hover:text-coral transition-colors"
                       >
                         <GithubIcon size={20} />
                       </a>
                       <a
-                        href={project.link}
+                        href={project.links[0].link}
                         className="text-text-muted hover:text-coral transition-colors"
                       >
                         <ExternalLinkIcon size={20} />
@@ -122,11 +122,7 @@ function ProjectsSection() {
                   timeline={modalData.timeline}
                   work={modalData.work}
                   role={modalData.role}
-                  link={modalData.link}
-                  devlink={modalData.devlink}
-                  youtubelink={modalData.youtubelink}
-                  blueprintlink={modalData.blueprintlink}
-                  livelink={modalData.livelink}
+                  links={modalData.links}
                 />
               </Modal>
               )}

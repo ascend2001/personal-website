@@ -87,6 +87,7 @@ function ExperienceSection() {
                       timeline={modalData.year}
                       work={modalData.work}
                       role={modalData.role}
+                      links={modalData.links}
                     />
                   </Modal>
                   )}

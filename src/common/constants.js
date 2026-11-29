@@ -1,9 +1,16 @@
 // eslint-disable-next-line import/prefer-default-export
 import { BookOpenIcon, GlobeIcon, UsersIcon } from 'lucide-react';
+import { BsYoutube } from 'react-icons/bs';
+import { FaLink, FaVideo, FaFilePowerpoint } from 'react-icons/fa';
+import { IoLogoGithub } from 'react-icons/io5';
+import { SiDevpost } from 'react-icons/si';
 import bpLogo from '../assets/bp-logo.png';
 import uclaLogo from '../assets/uclaLogo.png';
+import climateChangeLogo from '../assets/climateChangeLogo.png';
 import IEEELogo from '../assets/IEEELogo.png';
 import oracleLogo from '../assets/oracle-img.svg';
+import ezEvLogo from '../assets/ezEvLogo.jpeg';
+import externLogo from '../assets/externLogo.png';
 import FOTCApp from '../assets/fotc.png';
 import TCKLogo from '../assets/tck-logo.svg';
 import stdetector from '../assets/icon-logo.svg';
@@ -11,6 +18,7 @@ import mlbThumbnail from '../assets/baseball.png';
 import smartTherapy from '../assets/smart-therapy.svg';
 import chatTracker from '../assets/ChatTracker.svg';
 import TimeExperiment from '../assets/TimeExperiment.svg';
+import blueprintWhite from '../assets/blueprint-logo-white.svg';
 
 export const ModalStyles = {
   content: {
@@ -22,6 +30,8 @@ export const ModalStyles = {
     transform: 'translate(-50%, -50%)',
     backgroundColor: '#1c1917',
     border: 'none',
+    maxHeight: '80vh',
+    overflowY: 'auto',
   },
   overlay: {
     backgroundColor: '#1e293b',
@@ -33,14 +43,40 @@ export const ModalStyles = {
 const OracleInternWork = ['Converted a monthly Home Energy Report email to an external user-facing MERN-stack web application that presents dynamically updated data insights and a carbon footprint calculator, using real-time energy consumption data collected from Oracle Smart Energy Meters, to over 1 million+ active users.',
   'Augmented the data insights with a recommendation algorithm to recommend personalized energy efficiency and decarbonization tips to each user based on their energy consumption data, view their hypothetical consumption, and filter based on months, and years.'];
 
-const OracleWork = ['Owned the end-to-end design and execution of a large-scale relational database migration (MySQL → Oracle Autonomous DB) for PII data across 5+ Java Dropwizard microservices, including schema design, data validation, rollout strategy, and rollback planning.\nResult: ~20% reduction in query latency across critical workflows serving 700,000+ customers.',
-  'Delivered backend data-layer enhancements and built frontend modules for a production UI redesign of a GraphQL-backed React application used by 800+ utility companies, adding new seasonal energy savings performance rankings and peak-day rebate earning trends features that have increased customer onboarding by 28% and end user engagement by 15%.',
-  'Improved system performance and deployment safety by implementing service-level metrics tracking and alerting with Prometheus across Dropwizard services, and Oozie workflows and increasing unit and integration test coverage to over 90% across 10+ products.',
-  'Developed a PySpark analytics pipeline processing large-scale time-series energy consumption data and peak pricing from 200+ global utilities, calculating hourly savings forecasts over one year for end users based on rate plans, past usage and location heuristics.'];
+const OracleWork = ['Developed large-scale distributed full-stack applications and ETL pipelines for energy consumption analytics, supporting 450+ U.S. utility companies and 200M+ customer accounts, including energy baseline and rebates calculation services',
+  'Engineered multilingual notifications, seasonal savings rankings, and rebate trend modules using Java Spring, React, and Node.js, leveraging Nomad, Nexus, and Chef for scalable deployments; increased customer onboarding by 28% and user engagement by 15%',
+  'Modernized 15+ Java Spring Dropwizard microservices by upgrading from Java 8 to Java 21, to Dropwizard 4, to OAuth2, dockerizing the applications, orchestrating multi-region deployments, reviewing peer-written and agent-written pull requests to ensure adherence to coding standards, reducing unstable releases by ~30% and improving backlog resolution by ~20%',
+  'Owned the end-to-end migration of Personally Identifiable Information (PII) workloads from MySQL to Oracle Autonomous Database across 5+ Java Dropwizard microservices, reducing query latency by ~20% for systems processing ~4 TB of monthly data',
+  'Led schema redesign, SQL optimization, ETL reconciliation, JDBC integration, data validation, and zero-downtime rollout planning across 20 database tables spanning 5 years of historical data, ensuring migration accuracy and application compatibility',
+  'Converted a Jupyter notebook prototype into a production-grade PySpark, Hive, Hadoop, and MySQL ETL pipeline to process time-series energy data from 100M+ customers, enabling hourly savings insights for a beta service deployed across 50 utility companies',
+  'Strengthened observability across 10 Java microservices using Prometheus, Grafana,,alert routing, JVM monitoring, logging, and Oozie workflow telemetry to monitor energy data processing and system health, reducing SLA resolution time by 12% and on-call support tickets by 50%',
+  'Improved engineering quality across 10+ products by writing unit tests, integration tests and end-to-end tests using JUnit, Mockito, leading bug triaging and RCAs with end-to-end release ownership, increasing automated test coverage to 90%+',
+];
+
+const EzEvWork = ['Led the V2.0 evolution of an EV-mobility platform built on Expo, React Native, and Frappe v15 end to end from integrating Razorpay, WhatsApp, Balin, Firebase Cloud Messaging (FCM), and Google Maps APIs to setting up the release pipeline',
+  'Architected a more resilient ride lifecycle using Redux, Redux Persist, and AsyncStorage: persisted ride state across app restarts, reconciled it with the server at sign-in, and tuned polling to 15s / 30s / 60s by ride and app state, with bounded retries, lowering backend compute consumption by 40%.',
+  'Improved location-based discovery to up to 500m and ride readiness by reusing suitably recent location data up to 2 minutes old and refereshed after 200m of movement, avoiding duplicate in-flight requests, and guarding against results from prior sessions',
+  'Strengthened authentication and push-notification reliability using Expo Notifications and Expo SecureStore with guards against stale asynchronous auth updates and durable push-token synchronization, including shared in-flight sync and capped exponential retry bounded up to 1 hour.',
+  'Advanced release readiness by migrating from Expo 53 to Expo 57 and establishing environment-specific app configuration and EAS Build profiles for staging and production.',
+  'Instrumented monitoring and metrics on 6 key customer journeys—authentication, discovery and vehicle verification, ride start and active-ride actions, wallet flows, notifications, and support— using PostHog with privacy-redacted logs and standardized safe failure-code reporting with corresponding test coverage.',
+  'Built a geospatial docking-station discovery and geofencing layer using Shapely, PyProj, WGS84 transforms and GeoJSON validation, buffered boundaries, bounding-box candidate searches, and precise distance checks',
+  'Established a durable push-notification delivery platform with persisted recipient snapshots, batched dispatch, idempotency, and retries, worker-lease recovery and receipt checks using cleanup CRON jobs that run every 5 minutes, and a delivery-health monitoring endpoint that returns a summary on failed or retrying deliveries —backed by operational runbooks and database indexes',
+  'Improved engineering enablement and regression confidence with local IoT/test-mode utilities, demo-data seeding, and adding 121 tests using Jest, and Frappe test utilities validating all core business logic flows – payments, notifications, ride tracking, vehicle discovery, and login.',
+];
 
 export const Experiences = [
   {
-    year: 'July 2023 - Present',
+    year: 'September 2026 - Present',
+    image: ezEvLogo,
+    role: 'Founding Engineer',
+    company: 'EzEv',
+    description:
+        'Bringing affordable EV ridesharing to India, currently serving 5500+ active users, bringing in 550,000+ INR in monthly revenue 3500+ completed monthly rides.',
+    work: EzEvWork,
+    tags: ['React Native', 'Frappe', 'Python', 'Expo', 'PostHog', 'Jest', 'Redux', 'Docker', 'Codex', 'EAS Build'],
+  },
+  {
+    year: 'July 2023 - April 2026',
     image: oracleLogo,
     role: 'Applications Developer',
     company: 'Oracle',
@@ -72,7 +108,27 @@ const BPWork = ['Directing organization-wide funding efforts by building a fundi
   'Heading member recruitment by organizing info sessions for different student affinity groups, streamlining the application process that receives 250+ applications all the way through coffee chats, final interviews, deliberation calls, and decisions.',
   'Organizing internal events, cross-chapter and internal socials, and the annual chapter retreat that caters to 40+ members.'];
 
+const ClimateChangeWork = ['Public Health: Built Engineered a climate-sensitive dengue outbreak surveillance pipeline in Python that integrates Retrieval-Augmented Generation (RAG) to parametrize a Cori Rt estimator with temperature-dependent incubation periods; built a structured LLM-as-a-judge validation framework (using Pydantic &amp; Instructor) that successfully flagged critical decision flips in 13 key week-instances, including a missed alert (Rt value of 0.96 vs 1.39) during a hot week.RAG-based system to predict dengue outbreaks, retrieving from epidemiological and climate data sources to support early-warning forecasting',
+  'Urban Planning &amp; Energy: Used CityLearn to train Soft Actor-Critic and Q-table reinforcement learning agents, reducing energy burden for a solar-connected district on the electric grid by leveraging load shifting for better demand responseDeveloped and benchmarked adaptive battery-dispatch control algorithms (Rule-Based, Tabular Q-Learning, and Soft Actor-Critic) using Python, CityLearn, and Stable-Baselines3 on a simulated 2-building residential community in Fontana, CA; engineered a custom reward function utilizing state-of-charge (SoC) penalties and pricing signals that successfully optimized load shifting, reducing building-level electricity costs and carbon emissions by 35% while significantly mitigating grid-level peak demand and ramping.',
+  'Climate Science: Developed a DeepESD and UNet downscalers to leverage perfect-prognosis statistical downscaling to convert GCM coarse resolution variables to fine resolution projectionsDesigned and trained a PyTorch U-Net and a convolutional network (DeepESD) to statistically downscale daily coarse-resolution (200 km) global climate model predictors to local (10 km) high-resolution precipitation fields over New Zealand; evaluated model performance across a battery of spatial climate indices (RMSE, SDII, P98, RX1day) and projected end-of-century climate change signals under distinct driving GCMs (ACCESS-CM2 and EC-Earth3), while monitoring training energy consumption and carbon footprint using CodeCarbon.',
+  'Climate Policy: Built a RAG-based LLM query engine enabling conversational querying using Nationally Determined Contributions (NDCs) documents from the Paris Climate Agreement, trained using prompt based in-context learningDeveloped a Retrieval- Augmented Generation (RAG) and prompting pipeline using LlamaIndex, OpenAI API, prompt-based in context learning and HuggingFace embeddings to classify climate policy documents and extract Scope 1 GHG emissions from unstructured corporate sustainability reports, delivering automated compliance, transition plan verification, and conversational querying between policymakers and compiled report data.',
+  'Disaster Monitoring: Built a high-recall Random Forest and Regression Tsunami predictor using USGS (United States Geological Survey) Earthquake data (8k+ events) to predict tsunamis using cycling encoding, ensembling and regularisation to discourage overfitting, and data stratification to work with an imbalanced dataset (tsunamis are rare) to predict what earthquakes could be the precursors to tsunamis based on its magnitude, depth and local geological factors.. Achieved a 97.6% recall and AUC-ROC of 0.984 surpassing traditional rule-based seismological baselines.',
+];
+
 export const Activities = [
+  {
+    company: 'Climate Change AI Virtual Summer School',
+    role: 'Student - Certification Track',
+    year: 'July 2026 - September 2026',
+    description:
+        'Intensive program on applied AI for climate action, covering food security, disaster management, and responsible AI development through hands-on coding projects across multiple domains.',
+    impact: 'Earned a certification in applied AI for climate action, with hands-on experience in building AI solutions for climate-related challenges.',
+    color: 'sky',
+    icon: BookOpenIcon,
+    image: climateChangeLogo,
+    work: ClimateChangeWork,
+    location: 'Los Angeles, CA',
+  },
   {
     company: 'LA Blueprint',
     role: 'Internal Vice President',
@@ -142,7 +198,30 @@ const MLBWork = ['Built an end-to-end Python data pipeline (web scraping, cleani
   'Conducted EDA and trained machine learning models on hitting, pitching, and fielding metrics to identify key performance drivers and improve playoff prediction accuracy.',
   'Developed interactive dashboards (Tableau) and documentation to communicate insights, operationalize results, and support data-driven decision-making for stakeholders.'];
 
+const PfizerExternWork = [
+  'Partnered with Pfizer to build an OCR and retrieval-augmented generation (RAG) pipeline that classified pharmaceutical vendor documents and extracted data from them.',
+  'Built a LlamaIndex retrieval system that used LLM-predicted metadata to route queries to targeted FAISS indexes that reduced irrelevant matches across documents with overlapping terminology, which was combined with hybrid keyword and semantic search, query expansion and reranking.',
+  'Benchmarked the system on 50 queries of varying complexity across 15 SDF documents, achieving 90% retrieval precision, 90% recall and 63.2% factual consistency, using Ragas to assess answer quality.',
+  'Profiled end-to-end latency, measuring 4.5 ms for retrieval and 8.95 seconds for LLM generation within a 13.5-second average response time, and delivered deployment recommendations covering model selection, metadata processing, and routing validation',
+];
+
 export const Projects = [
+  {
+    title: 'Pfizer FDA Compliance RAG Document Chatbot',
+    displayTitle: 'Pfizer RAG Chatbot',
+    description: 'Partnered with Pfizer to build an AI RAG-backed chatbot that automates the processing 100+ page SDF documents, checks for FDA compliance, and allows compliance reviewers to “chat” with their document by harnessing LLM-intelligence.',
+    tags: ['LlamaIndex', 'OpenAI API', 'Ragas', 'FAISS', 'PyMuPDF', 'Tesseract', 'Gradio', 'Pandas', 'NumPy', 'Chromadb', 'Mistral', 'BM25', 'MiniLM'],
+    color: 'bg-purple-100',
+    work: PfizerExternWork,
+    links: [
+      { icon: IoLogoGithub, link: 'https://github.com/ascend2001/Pfizer-RAG-chatbot' },
+      { icon: FaVideo, link: 'https://drive.google.com/file/d/1Kn_0yKstpoRpG00e6-144_7uBe5g7RMS/view?usp=sharing', ariaLabel: 'Link to Pfizer RAG Chatbot demo video' },
+      { icon: FaFilePowerpoint, link: 'https://docs.google.com/presentation/d/1wpqx2DfCE35v0R1g7uNOogjezQnSHS8ueQQXn53fIHw/edit?usp=sharing', ariaLabel: 'Link to Pfizer RAG Chatbot presentation slides' },
+    ],
+    timeline: 'July 2026 - October 2026',
+    image: externLogo,
+    role: 'Pfizer - AI Engineering Extern',
+  },
   {
     title: 'Friends of The Children Non-Profit Web App',
     displayTitle: 'Friends of The Children',
@@ -151,9 +230,11 @@ export const Projects = [
     tags: ['React', 'Firebase', 'AWS'],
     color: 'bg-sky/10',
     work: FOTCWork,
-    link: 'https://github.com/lablueprint/friends-of-the-children',
-    blueprintlink: 'https://lablueprint.org/projects/fotc',
-    livelink: 'https://friends-of-the-children-gamma.vercel.app/',
+    links: [
+      { icon: IoLogoGithub, link: 'https://github.com/lablueprint/friends-of-the-children' },
+      { icon: blueprintWhite, link: 'https://lablueprint.org/projects/fotc', ariaLabel: 'Link to LA Blueprint project page' },
+      { icon: FaLink, link: 'https://friends-of-the-children-gamma.vercel.app/' },
+    ],
     image: FOTCApp,
     timeline: 'January 2023 - June 2023',
     role: 'Full-Stack Developer',
@@ -166,9 +247,11 @@ export const Projects = [
     tags: ['React', 'Airtable', 'Airlock'],
     color: 'bg-coral/10',
     work: TCKWork,
-    link: 'https://github.com/lablueprint/tck-web-app',
-    blueprintlink: 'https://lablueprint.org/projects/tck',
-    livelink: 'https://tck-web-app.herokuapp.com/',
+    links: [
+      { icon: IoLogoGithub, link: 'https://github.com/lablueprint/tck-web-app' },
+      { icon: blueprintWhite, link: 'https://lablueprint.org/projects/tck', ariaLabel: 'Link to LA Blueprint project page' },
+      { icon: FaLink, link: 'https://tck-web-app.herokuapp.com/' },
+    ],
     image: TCKLogo,
     timeline: 'January 2022 - June 2022',
     role: 'Full-Stack Developer',
@@ -181,9 +264,11 @@ export const Projects = [
     tags: ['React Native', 'Expo', 'Airtable', 'Cloudinary'],
     color: 'bg-yellow/20',
     work: STDWork,
-    link: 'https://github.com/faizahsayyid/qwerhacks2022',
-    youtubelink: 'https://www.youtube.com/watch?v=tvQJHaNVfGo',
-    devlink: 'https://devpost.com/software/stdetector',
+    links: [
+      { icon: IoLogoGithub, link: 'https://github.com/faizahsayyid/qwerhacks2022' },
+      { icon: BsYoutube, link: 'https://www.youtube.com/watch?v=tvQJHaNVfGo' },
+      { icon: SiDevpost, link: 'https://devpost.com/software/stdetector' },
+    ],
     image: stdetector,
     timeline: 'January 2022',
     role: 'Full-Stack Developer',
@@ -195,7 +280,7 @@ export const Projects = [
     tags: ['React', 'MongoDB', 'Express.js', 'Node.js'],
     color: 'bg-purple-100',
     work: SmartTherapyWork,
-    link: 'https://github.com/AlexPascadi/therapy-review',
+    links: [{ icon: IoLogoGithub, link: 'https://github.com/AlexPascadi/therapy-review' }],
     image: smartTherapy,
     timeline: 'February 2021',
     role: 'Front-End Developer',
@@ -207,7 +292,7 @@ export const Projects = [
     tags: ['Tableau', 'PyTorch', 'Scikit-Learn'],
     color: 'bg-sky/10',
     work: MLBWork,
-    link: 'https://github.com/the-data-science-union/DSU-S2022-MLB',
+    links: [{ icon: IoLogoGithub, link: 'https://github.com/the-data-science-union/DSU-S2022-MLB' }],
     image: mlbThumbnail,
     timeline: 'August 2022',
     role: 'Front-End Developer',
@@ -219,7 +304,7 @@ export const Projects = [
     tags: ['C++', 'Binary Trees', 'Hash Maps'],
     color: 'bg-coral/10',
     work: ChatTrackerWork,
-    link: 'https://github.com/ascend2001/ChatTracker',
+    links: [{ icon: IoLogoGithub, link: 'https://github.com/ascend2001/ChatTracker' }],
     image: chatTracker,
     timeline: 'May 2020',
     role: 'Developer',
@@ -231,7 +316,7 @@ export const Projects = [
     tags: ['C', 'Arduino', 'Ultrasonic Sensors', 'SciPy'],
     color: 'bg-yellow/20',
     work: ReactionWork,
-    link: 'https://github.com/ascend2001/Reaction-Time-Experiment',
+    links: [{ icon: IoLogoGithub, link: 'https://github.com/ascend2001/Reaction-Time-Experiment' }],
     image: TimeExperiment,
     timeline: 'June 2020- August 2020',
     role: 'Undergraduate Researcher',

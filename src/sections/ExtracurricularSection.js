@@ -97,11 +97,7 @@ function ExtracurricularSection() {
                         timeline={modalData.timeline}
                         work={modalData.work}
                         role={modalData.role}
-                        link={modalData.link}
-                        devlink={modalData.devlink}
-                        youtubelink={modalData.youtubelink}
-                        blueprintlink={modalData.blueprintlink}
-                        livelink={modalData.livelink}
+                        links={modalData.links}
                       />
                     </Modal>
                     )}
